@@ -1,37 +1,47 @@
-import React from 'react'
-import Menu from '@/components/Menu';
-import Header from '@/components/header';
-import { AlertSection } from '@/components/alertSection';
-import { ComponentPieChart } from '@/components/charts/Pie Chart - Donut with Text D';
-import { HumedadChart } from '@/components/charts/Radial Chart - Stacked D';
-import {TemperaturaLineChart} from '@/components/charts/Line Chart D';
+"use client";
+
+import React, { useState } from "react";
+import Menu from "@/components/Menu";
+import Header from "@/components/header";
+import { AlertSection } from "@/components/alertSection";
+import { UltrasonicoChart } from "@/components/charts/dashboard/Ultrasonico";
+;
+import { ComponentLecturasActualesTemp } from "@/components/charts/dashboard/Bar Chart - Negative";
 
 function Dashboard() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
-     <div className="flex flex-col min-h-screen">
-      <div className="h-16">
-       <Header />
-      </div>
+    <div className="flex flex-col min-h-screen bg-background text-foreground transition-colors duration-300">
+      {/* Header superior */}
+      <header className="h-16 w-full shadow-sm bg-popover text-popover-foreground border-b border-border">
+        <Header />
+      </header>
 
-        <div className="flex flex-1 overflow-hidden">
-        <div className="w-52 border-r overflow-y-auto">
-          <Menu />
+      {/* Contenedor principal: menú lateral, contenido central y alertas */}
+      <main className="flex flex-1 flex-col md:flex-row overflow-hidden bg-background">
+        
+        {/* Menú lateral con soporte móvil y escritorio */}
+        <div className="md:relative md:block w-0 md:w-20 xl:w-52">
+          <Menu isOpen={isMenuOpen} setIsOpen={setIsMenuOpen} />
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <ComponentPieChart />
-            <HumedadChart />
-            <TemperaturaLineChart/>
+        {/* Contenido principal */}
+        <section className="flex-1 overflow-y-auto p-4 sm:p-6 bg-card text-card-foreground">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
+            <UltrasonicoChart sensorId="ultrasonico_1" titulo="Sensor Ultrasónico 1" />
+            <UltrasonicoChart sensorId="ultrasonico_2" titulo="Sensor Ultrasónico 2" />
+            <ComponentLecturasActualesTemp />
           </div>
-        </div>
+        </section>
 
-        <div className="w-60  border-l overflow-y-auto p-4 hidden xl:block">
+        {/* Alertas (lado derecho) */}
+        <aside className="hidden lg:block w-40 xl:w-60 bg-sidebar text-sidebar-foreground border-l border-sidebar-border overflow-y-auto p-4 sm:p-6">
           <AlertSection />
-        </div>
-      </div>
+        </aside>
+      </main>
     </div>
-  )
+  );
 }
 
-export default Dashboard
+export default Dashboard;

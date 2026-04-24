@@ -1,17 +1,17 @@
 // src/lib/firebase.ts
-import { initializeApp } from 'firebase/app'
-import { getDatabase } from 'firebase/database'
+import { initializeApp, getApps, getApp } from "firebase/app"
+import { getDatabase } from "firebase/database"
 
 const firebaseConfig = {
-  apiKey: "AIzaSyB9VoGSJtqFlIExA_8tEt516OkBUbu4G4A",
-  authDomain: "tarrawatch-b888f.firebaseapp.com",
-  databaseURL: "https://tarrawatch-b888f-default-rtdb.firebaseio.com",
-  projectId: "tarrawatch-b888f",
-  storageBucket: "tarrawatch-b888f.firebasestorage.app",
-  messagingSenderId: "348082025465",
-  appId: "1:348082025465:web:66904f6f8056caae464328",
-  measurementId: "G-XVV702VGEN"
-};
+  apiKey: "AIzaSyAyH1MOm28WVPSlVNeLAkRkvlsbPSJJKA8",
+  authDomain: "binbot-8017e.firebaseapp.com",
+  databaseURL: "https://binbot-8017e-default-rtdb.firebaseio.com",
+  projectId: "binbot-8017e",
+  storageBucket: "binbot-8017e.firebasestorage.app",
+  messagingSenderId: "121320170609",
+  appId: "1:121320170609:web:f6244a82fcbfed15e727d0",
+  measurementId: "G-NHZK64L211"
+}
 
-export const app = initializeApp(firebaseConfig)
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp()
 export const database = getDatabase(app)
